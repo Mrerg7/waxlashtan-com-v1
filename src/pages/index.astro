@@ -3,20 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import SEO from '../components/SEO.astro';
 import StructuredData from '../components/StructuredData.astro';
 import FAQ from '../components/FAQ.astro';
-import { CONTACT_EMAIL, DESCRIPTION, OG_IMAGE, PRICE_LABEL, REPLY_TIME, TITLE } from '../data/site';
-
-const offerSubject = encodeURIComponent('Acquisition Inquiry - waxlashtan.com');
+import { CONTACT_EMAIL, DESCRIPTION, MAILTO_OFFER, OFFER_LINE, OG_IMAGE, REPLY_TIME, TITLE } from '../data/site';
 
 const steps = [
   {
     n: '1',
     title: 'Make an offer',
-    body: `Send your offer through the form below or by email. Serious inquiries get a reply within ${REPLY_TIME}.`,
+    body: `Email your offer directly to ${CONTACT_EMAIL}. Serious offers considered, with replies within ${REPLY_TIME}.`,
   },
   {
     n: '2',
     title: 'Agree terms & fund escrow',
-    body: 'Price and terms are confirmed, then funds are secured with a licensed third-party escrow provider.',
+    body: 'Terms are confirmed over email, then funds are secured through an escrow provider chosen by buyer and seller.',
   },
   {
     n: '3',
@@ -69,10 +67,10 @@ const steps = [
         SEO built directly into the name. The exact searched term for the popular multi-service beauty bundle that clients want most.
       </p>
 
-      <!-- Price + trust -->
+      <!-- Offer status + trust -->
       <div class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 bg-white border border-[#EDE4D7] rounded-2xl px-4 sm:px-6 py-3 mb-7 sm:mb-8 shadow-sm">
-        <span class="text-sm sm:text-base text-[#6B6B6B]">Asking price</span>
-        <span class="text-lg sm:text-xl font-extrabold text-[#B85C38]">{PRICE_LABEL} USD</span>
+        <span class="text-sm sm:text-base text-[#6B6B6B]">Domain for sale</span>
+        <span class="text-lg sm:text-xl font-extrabold text-[#B85C38]">{OFFER_LINE}</span>
         <span class="hidden sm:block w-px h-5 bg-[#D4C9B8]"></span>
         <span class="text-sm text-[#4A5D4A]">Escrow-protected &middot; reply in {REPLY_TIME}</span>
       </div>
@@ -331,138 +329,72 @@ const steps = [
   <section id="acquire" class="bg-[#2D2D2D] text-white py-14 sm:py-20 scroll-mt-20">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto">
-        <div class="inline-block px-4 py-1 bg-white/10 rounded-full text-xs sm:text-sm font-medium tracking-wider mb-5 sm:mb-6">HIGH-VALUE RARE ASSET</div>
+        <div class="inline-block px-4 py-1 bg-white/10 rounded-full text-xs sm:text-sm font-medium tracking-wider mb-5 sm:mb-6">DOMAIN FOR SALE</div>
 
         <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter mb-5 sm:mb-6">
           Own the definitive name<br class="hidden sm:block" /> for wax + lash + tan.
         </h2>
 
         <p class="text-base sm:text-xl text-white/70 mb-6">
-          waxlashtan.com is a rare, service-exclusive premium domain with SEO built directly into the name — the clearest possible positioning in the multi-service beauty market.
+          waxlashtan.com is a rare, service-exclusive .com domain with SEO built directly into the name — the clearest possible positioning in the multi-service beauty market.
         </p>
 
         <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-white/5 border border-white/15 rounded-2xl px-5 sm:px-6 py-3 mb-8">
-          <span class="text-sm text-white/60">Asking price</span>
-          <span class="text-xl sm:text-2xl font-extrabold text-[#E8A87C]">{PRICE_LABEL} USD</span>
-          <span class="text-sm text-white/60">or reasonable offer</span>
+          <span class="text-sm text-white/60">Domain-only sale</span>
+          <span class="text-xl sm:text-2xl font-extrabold text-[#E8A87C]">{OFFER_LINE}</span>
+          <span class="text-sm text-white/60">Escrow-protected transfer</span>
         </div>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
-        <!-- Offer form -->
-        <form id="offer-form" class="bg-white rounded-3xl p-5 sm:p-8 text-[#2D2D2D] border border-white/10" novalidate>
-          <h3 class="text-xl sm:text-2xl font-bold mb-1">Make an offer</h3>
-          <p class="text-sm text-[#6B6B6B] mb-5">
-            Submit your offer and we&rsquo;ll reply within {REPLY_TIME}. Your email app opens with everything filled in — nothing is stored on this site.
+        <!-- Direct Offer Card (zero forms) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 text-[#2D2D2D] border border-white/10">
+          <h3 class="text-xl sm:text-2xl font-bold mb-2">Make an offer by email</h3>
+          <p class="text-sm text-[#5C5C5C] mb-6 leading-relaxed">
+            {OFFER_LINE}. Email your offer directly — no web forms, no accounts, and no visitor data stored on this site. Replies go out within {REPLY_TIME}.
           </p>
 
-          <div class="space-y-4">
-            <div>
-              <label for="offer-name" class="block text-sm font-medium mb-1.5">Your name</label>
-              <input
-                id="offer-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                class="w-full min-h-12 rounded-xl border border-[#D4C9B8] bg-[#F8F1E9] px-4 py-3 text-base outline-none focus:border-[#B85C38] focus:ring-2 focus:ring-[#B85C38]/20"
-                placeholder="Jane Doe"
-              />
-            </div>
-
-            <div>
-              <label for="offer-email" class="block text-sm font-medium mb-1.5">Email</label>
-              <input
-                id="offer-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                required
-                class="w-full min-h-12 rounded-xl border border-[#D4C9B8] bg-[#F8F1E9] px-4 py-3 text-base outline-none focus:border-[#B85C38] focus:ring-2 focus:ring-[#B85C38]/20"
-                placeholder="you@company.com"
-              />
-            </div>
-
-            <div>
-              <label for="offer-amount" class="block text-sm font-medium mb-1.5">Your offer (USD)</label>
-              <input
-                id="offer-amount"
-                name="amount"
-                type="text"
-                inputmode="numeric"
-                class="w-full min-h-12 rounded-xl border border-[#D4C9B8] bg-[#F8F1E9] px-4 py-3 text-base outline-none focus:border-[#B85C38] focus:ring-2 focus:ring-[#B85C38]/20"
-                placeholder="82,000"
-              />
-            </div>
-
-            <div>
-              <label for="offer-message" class="block text-sm font-medium mb-1.5">Message <span class="text-[#6B6B6B] font-normal">(optional)</span></label>
-              <textarea
-                id="offer-message"
-                name="message"
-                rows="3"
-                class="w-full rounded-xl border border-[#D4C9B8] bg-[#F8F1E9] px-4 py-3 text-base outline-none focus:border-[#B85C38] focus:ring-2 focus:ring-[#B85C38]/20"
-                placeholder="Timeline, escrow preference, questions…"
-              ></textarea>
-            </div>
-          </div>
-
-          <p id="offer-error" class="hidden mt-3 text-sm text-[#B3261E]" role="alert"></p>
-
-          <button
-            type="submit"
-            class="mt-5 w-full min-h-12 inline-flex items-center justify-center gap-x-2 px-8 py-3.5 bg-[#B85C38] hover:bg-[#A04E30] text-white font-semibold rounded-2xl transition-all active:scale-[0.985]"
+          <a
+            href={MAILTO_OFFER}
+            class="w-full min-h-12 inline-flex items-center justify-center gap-x-2 px-8 py-3.5 bg-[#B85C38] hover:bg-[#A04E30] text-white font-semibold rounded-2xl transition-all active:scale-[0.985] mb-3"
           >
-            <span>Send My Offer</span>
+            <span>Email {CONTACT_EMAIL}</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
+          </a>
+
+          <button
+            type="button"
+            data-copy-email
+            class="w-full min-h-12 inline-flex items-center justify-center gap-x-2 px-8 py-3 border border-[#D4C9B8] hover:bg-[#F8F1E9] text-[#2D2D2D] font-medium rounded-2xl transition-all"
+          >
+            <span data-copy-label>Copy {CONTACT_EMAIL}</span>
           </button>
 
-          <p class="mt-4 text-xs text-[#6B6B6B] leading-relaxed">
-            Escrow-protected &middot; no obligation &middot; your details are only used to reply to this inquiry.
+          <p class="mt-5 text-xs text-[#6B6B6B] leading-relaxed">
+            Include <strong>waxlashtan.com</strong> in the subject line along with your offer amount and preferred timeline. Transfer is completed through an escrow provider chosen by buyer and seller.
           </p>
-        </form>
+        </div>
 
-        <!-- Direct contact -->
+        <!-- Transfer highlights -->
         <div class="space-y-5">
-          <div class="bg-white/5 border border-white/15 rounded-3xl p-5 sm:p-7">
-            <h3 class="text-lg sm:text-xl font-bold mb-3">Prefer to talk directly?</h3>
-            <a
-              href={`mailto:${CONTACT_EMAIL}?subject=${offerSubject}&body=Hello,%0D%0A%0D%0AI%20am%20interested%20in%20acquiring%20waxlashtan.com.%0D%0A%0D%0AName%3A%0D%0AOffer%3A%0D%0ATimeline%3A%0D%0A%0D%0ABest%20regards,"`}
-              class="inline-flex items-center justify-center gap-x-3 w-full px-6 sm:px-8 py-3.5 sm:py-4 bg-white text-[#2D2D2D] hover:bg-[#F8F1E9] font-semibold text-base sm:text-lg rounded-3xl transition-all active:scale-[0.985] mb-3"
-            >
-              <span>{CONTACT_EMAIL}</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
-            </a>
-            <button
-              type="button"
-              data-copy-email
-              class="w-full inline-flex items-center justify-center gap-x-3 px-6 sm:px-8 py-3.5 sm:py-4 border border-white/30 hover:bg-white/5 font-medium text-base sm:text-lg rounded-3xl transition-all text-white"
-            >
-              <span data-copy-label>Copy Contact Email</span>
-            </button>
-          </div>
-
-          <ul class="bg-white/5 border border-white/15 rounded-3xl p-5 sm:p-7 space-y-3 text-sm sm:text-base text-white/75">
+          <ul class="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-8 space-y-4 text-sm sm:text-base text-white/80">
             <li class="flex gap-x-3">
-              <svg class="w-5 h-5 shrink-0 text-[#E8A87C]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>Completed through licensed third-party escrow (Escrow.com or equivalent).</span>
+              <svg class="w-5 h-5 shrink-0 text-[#E8A87C] mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span>Completed through an escrow provider chosen by buyer and seller.</span>
             </li>
             <li class="flex gap-x-3">
-              <svg class="w-5 h-5 shrink-0 text-[#E8A87C]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <svg class="w-5 h-5 shrink-0 text-[#E8A87C] mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
               <span>Clean, unencumbered .com with clear title — no UDRP or spam history.</span>
             </li>
             <li class="flex gap-x-3">
-              <svg class="w-5 h-5 shrink-0 text-[#E8A87C]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>Most transfers complete in 1–5 days once escrow is funded.</span>
+              <svg class="w-5 h-5 shrink-0 text-[#E8A87C] mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span>Most .com transfers complete in 1–5 days once escrow is funded.</span>
             </li>
             <li class="flex gap-x-3">
-              <svg class="w-5 h-5 shrink-0 text-[#E8A87C]" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
-              <span>Staged payments available for qualified buyers.</span>
+              <svg class="w-5 h-5 shrink-0 text-[#E8A87C] mt-0.5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              <span>Domain-only sale — no operating business or third-party obligations included.</span>
             </li>
           </ul>
         </div>
@@ -471,51 +403,4 @@ const steps = [
   </section>
 
   <FAQ />
-
-  <script>
-    const form = document.getElementById('offer-form') as HTMLFormElement | null;
-    const error = document.getElementById('offer-error');
-
-    form?.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim();
-      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
-      const amount = (form.elements.namedItem('amount') as HTMLInputElement).value.trim();
-      const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value.trim();
-
-      const showError = (text: string) => {
-        if (!error) return;
-        error.textContent = text;
-        error.classList.remove('hidden');
-      };
-
-      if (!name || !email) {
-        showError('Please add your name and email so we can reply.');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showError('Please enter a valid email address.');
-        return;
-      }
-      error?.classList.add('hidden');
-
-      const subject = encodeURIComponent(
-        `Offer for waxlashtan.com${amount ? ` - $${amount}` : ''} - ${name}`,
-      );
-      const body = encodeURIComponent(
-        [
-          `Name: ${name}`,
-          `Email: ${email}`,
-          `Offer (USD): ${amount || 'Not specified'}`,
-          '',
-          message || 'I am interested in acquiring waxlashtan.com.',
-          '',
-          'Sent from waxlashtan.com',
-        ].join('\r\n'),
-      );
-
-      window.location.href = `mailto:sales@desertrich.com?subject=${subject}&body=${body}`;
-    });
-  </script>
 </Layout>

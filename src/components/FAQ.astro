@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, DOMAIN, faqs } from '../data/site';
+import { DOMAIN, MAILTO_OFFER, faqs } from '../data/site';
 ---
 
 <section id="faq" class="bg-white border-y border-[#EDE4D7] scroll-mt-20">
@@ -37,7 +37,7 @@ import { CONTACT_EMAIL, DOMAIN, faqs } from '../data/site';
     <p class="mt-8 text-center text-sm text-[#5C5C5C]">
       Something not covered?{' '}
       <a
-        href={`mailto:${CONTACT_EMAIL}?subject=Question%20-%20${DOMAIN}`}
+        href={MAILTO_OFFER}
         class="font-semibold text-[#B85C38] underline underline-offset-2 hover:text-[#A04E30]"
       >
         Ask directly
